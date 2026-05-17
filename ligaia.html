@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LigaIA — Avaliador de Ligacoes</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0b0f17;color:#f0f9f4;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.topbar{width:100%;background:#080c14;border-bottom:1px solid #1e2d3d;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px}
+.lmark{width:34px;height:34px;border-radius:9px;background:#7c3aed;display:flex;align-items:center;justify-content:center;font-size:18px}
+.lname{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#f0f9f4}
+.lsub{font-size:11px;color:#a78bfa;margin-top:1px}
+.bk-link{font-size:12px;color:#4a5568;text-decoration:none;padding:5px 9px;border:1px solid #2d3f52;border-radius:7px}
+.bk-link:hover{color:#94a3b8;background:#1a2535}
+.box{width:100%;max-width:500px;padding:20px 16px 60px}
+.pg{display:none}.pg.on{display:block}
+.lbl{font-size:11px;font-weight:500;color:#4a5568;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.inp{width:100%;background:#1a2535;border:1px solid #2d3f52;border-radius:8px;padding:10px 13px;font-size:13px;color:#f0f9f4;font-family:'DM Sans',sans-serif}
+.inp:focus{outline:none;border-color:#7c3aed}
+.inp::placeholder{color:#374151}
+select.inp{cursor:pointer}
+select.inp option{background:#111827}
+.div{height:1px;background:#1e2d3d;margin:16px 0}
+.slbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4a5568;margin-bottom:12px;font-family:'Syne',sans-serif}
+.hint{font-size:12px;color:#4a5568;margin-bottom:10px;line-height:1.6;background:#111827;border-radius:8px;padding:10px 12px;border:1px solid #1e2d3d}
+.ta{width:100%;background:#1a2535;border:1px solid #2d3f52;border-radius:12px;padding:12px;font-size:13px;color:#f0f9f4;font-family:'DM Sans',sans-serif;min-height:140px;resize:vertical;line-height:1.6;margin-bottom:14px}
+.ta:focus{outline:none;border-color:#7c3aed}
+.ta::placeholder{color:#374151}
+.btn{width:100%;background:#7c3aed;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:600;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Syne',sans-serif}
+.btn:hover{background:#6d28d9}
+.btn-s{width:100%;background:transparent;border:1px solid #2d3f52;border-radius:12px;padding:11px;font-size:13px;color:#4a5568;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.btn-s:hover{background:#111827;color:#94a3b8}
+.prw{padding:50px 20px;text-align:center}
+.prring{width:60px;height:60px;border-radius:50%;border:2px solid #1e2d3d;border-top-color:#a78bfa;animation:spin 1s linear infinite;margin:0 auto 18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prt{font-size:18px;font-weight:700;color:#f0f9f4;margin-bottom:5px;font-family:'Syne',sans-serif}
+.prs{font-size:13px;color:#4a5568;margin-bottom:26px}
+.prsteps{text-align:left;max-width:280px;margin:0 auto}
+.prstep{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #1e2d3d;font-size:13px}
+.prstep:last-child{border-bottom:none}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.dot-act{background:#a78bfa;animation:bl 1s ease-in-out infinite}
+.dot-dn{background:#16a34a}.dot-nd{background:#2d3f52}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+.stxt{color:#4a5568}.stxt-dn{color:#4ade80}.stxt-act{color:#a78bfa}
+.rtop{background:#080c14;border-bottom:1px solid #1e2d3d;padding:13px 20px;display:flex;align-items:center;gap:12px}
+.bkb{width:30px;height:30px;border-radius:8px;background:#1a2535;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;font-size:16px;flex-shrink:0}
+.rhn{font-size:14px;font-weight:700;color:#f0f9f4;font-family:'Syne',sans-serif}
+.rhs{font-size:11px;color:#4a5568;margin-top:2px}
+.sbar{display:flex;gap:8px;padding:11px 20px;flex-wrap:wrap;border-bottom:1px solid #1e2d3d;background:#111827}
+.sc{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;font-family:'Syne',sans-serif}
+.sc-g{background:#0d2010;color:#4ade80}.sc-b{background:#0c1e35;color:#60a5fa}.sc-r{background:#1a0c0c;color:#f87171}
+.rtabs{display:flex;gap:8px;padding:13px 20px 0;background:#0b0f17}
+.rtab{flex:1;padding:9px;border-radius:12px;font-size:12px;font-weight:600;text-align:center;cursor:pointer;border:1px solid #2d3f52;color:#4a5568;background:#111827;font-family:'Syne',sans-serif}
+.rtab.on{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.rbody{padding:14px 20px 30px;background:#0b0f17}
+.card{background:#111827;border:1px solid #1e2d3d;border-radius:12px;padding:13px;margin-bottom:10px}
+.card-lbl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#4a5568;margin-bottom:5px;font-family:'Syne',sans-serif}
+.card-txt{font-size:13px;color:#94a3b8;line-height:1.65}
+.card-g{background:#0d2010;border-color:#16a34a}.card-g .card-lbl{color:#4ade80}.card-g .card-txt{color:#86efac}
+.card-a{background:#1c1007;border-color:#d97706}.card-a .card-lbl{color:#fbbf24}.card-a .card-txt{color:#fde68a}
+.card-r{background:#1a0c0c;border-color:#7f1d1d}.card-r .card-lbl{color:#f87171}.card-r .card-txt{color:#fca5a5}
+.mrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.mc{background:#111827;border-radius:8px;padding:12px;text-align:center;border:1px solid #1e2d3d}
+.mv{font-size:20px;font-weight:700;font-family:'Syne',sans-serif}
+.ml{font-size:10px;color:#4a5568;margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 0 7px}
+.phn{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4a5568;font-family:'Syne',sans-serif}
+.pha{font-size:13px;font-weight:600;font-family:'Syne',sans-serif}
+.cc{background:#111827;border:1px solid #1e2d3d;border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.cc:hover{border-color:#2d3f52}
+.ctop{display:flex;align-items:center;gap:10px}
+.ci{font-size:17px;min-width:24px}.cn{font-size:13px;font-weight:500;color:#f0f9f4;flex:1}
+.cn2{font-size:15px;font-weight:700;min-width:30px;text-align:right;font-family:'Syne',sans-serif}
+.ng{color:#4ade80}.na{color:#fbbf24}.nr{color:#f87171}
+.bw{margin-top:8px;height:3px;background:#0b0f17;border-radius:99px;overflow:hidden}
+.bf{height:100%;border-radius:99px}
+.fg{background:#16a34a}.fa{background:#d97706}.fr{background:#dc2626}
+.cd{margin-top:10px;padding-top:10px;border-top:1px solid #1e2d3d;display:none}
+.cd.on{display:block}
+.ds{font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#4a5568;margin-bottom:3px;margin-top:8px;font-family:'Syne',sans-serif}
+.ds:first-child{margin-top:0}
+.dt{font-size:12px;color:#94a3b8;line-height:1.55}
+.do-g{font-size:12px;color:#4ade80;line-height:1.55}
+.do-a{font-size:12px;color:#fbbf24;line-height:1.55}
+.do-r{font-size:12px;color:#f87171;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">
+    <div class="lmark">📞</div>
+    <div><div class="lname">LigaIA</div><div class="lsub">Avaliador de ligacoes</div></div>
+  </div>
+  <a class="bk-link" href="index.html">← Painel</a>
+</div>
+<div class="box">
+
+<div id="pg-form" class="pg on">
+  <div style="margin-top:4px">
+    <div class="gr2">
+      <div><div class="lbl">Vendedor</div><input class="inp" id="iv" placeholder="Nome do vendedor"></div>
+      <div><div class="lbl">Data</div><input class="inp" id="id" placeholder="08/05/2026"></div>
+    </div>
+    <div class="gr2">
+      <div><div class="lbl">Tipo de lead</div>
+        <select class="inp" id="itipo">
+          <option value="frio">Lead frio</option>
+          <option value="quente">Lead com interesse</option>
+        </select>
+      </div>
+      <div><div class="lbl">Resultado</div>
+        <select class="inp" id="ires">
+          <option value="agendou">Agendou visita</option>
+          <option value="nao_agendou">Nao agendou</option>
+          <option value="callback">Pediu retorno</option>
+          <option value="nao_atendeu">Nao atendeu</option>
+        </select>
+      </div>
+    </div>
+    <div class="div"></div>
+    <div class="slbl">Transcricao da ligacao</div>
+    <div class="hint">Cole a transcricao abaixo. A IA identifica vendedor e cliente pelo contexto das falas.</div>
+    <textarea class="ta" id="txtarea" placeholder="Vendedor: Boa tarde, posso falar com o Joao?&#10;Cliente: Sim, sou eu.&#10;Vendedor: Joao, tudo bem? Aqui e o Carlos da LSP..."></textarea>
+    <button class="btn" onclick="avaliar()">▶ Avaliar ligacao</button>
+  </div>
+</div>
+
+<div id="pg-proc" class="pg">
+  <div class="prw">
+    <div class="prring"></div>
+    <div class="prt">Analisando ligacao</div>
+    <div class="prs">Identificando pontos de melhoria...</div>
+    <div class="prsteps">
+      <div class="prstep"><div class="dot dot-act" id="d0"></div><span class="stxt stxt-act" id="s0">Lendo a ligacao...</span></div>
+      <div class="prstep"><div class="dot dot-nd" id="d1"></div><span class="stxt" id="s1">Avaliando abordagem e qualificacao</span></div>
+      <div class="prstep"><div class="dot dot-nd" id="d2"></div><span class="stxt" id="s2">Identificando pontos de melhoria</span></div>
+      <div class="prstep"><div class="dot dot-nd" id="d3"></div><span class="stxt" id="s3">Gerando script ideal</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="pg-result" class="pg">
+  <div class="rtop">
+    <button class="bkb" onclick="showPg('form')">←</button>
+    <div><div class="rhn" id="rhn">—</div><div class="rhs" id="rhs">—</div></div>
+  </div>
+  <div class="sbar" id="sbar"></div>
+  <div class="rtabs">
+    <div class="rtab on" id="tab-r" onclick="sTab('r')">Resumo</div>
+    <div class="rtab" id="tab-c" onclick="sTab('c')">Criterios</div>
+    <div class="rtab" id="tab-s" onclick="sTab('s')">Script</div>
+  </div>
+  <div class="rbody">
+    <div id="pane-r"></div>
+    <div id="pane-c" style="display:none"></div>
+    <div id="pane-s" style="display:none"></div>
+    <button class="btn-s" onclick="showPg('form')">Nova ligacao</button>
+  </div>
+</div>
+</div>
+
+<script>
+var CRIT=[
+  {id:"c01",grupo:"Abertura",nome:"Apresentacao e identificacao",icon:"👋"},
+  {id:"c02",grupo:"Abertura",nome:"Tom de voz e energia",icon:"🎙"},
+  {id:"c03",grupo:"Abertura",nome:"Ganhou atencao nos primeiros 30s",icon:"⚡"},
+  {id:"c04",grupo:"Qualificacao",nome:"Identificou o sonho do cliente",icon:"🎯"},
+  {id:"c05",grupo:"Qualificacao",nome:"Levantou capacidade financeira",icon:"💰"},
+  {id:"c06",grupo:"Qualificacao",nome:"Entendeu o momento de compra",icon:"📅"},
+  {id:"c07",grupo:"Agendamento",nome:"Criou valor antes de convidar",icon:"✨"},
+  {id:"c08",grupo:"Agendamento",nome:"Fez o convite direto",icon:"📍"},
+  {id:"c09",grupo:"Agendamento",nome:"Propôs data e horario especifico",icon:"🗓"},
+  {id:"c10",grupo:"Objecoes",nome:"Respondeu objecoes com firmeza",icon:"🛡"},
+  {id:"c11",grupo:"Objecoes",nome:"Nao desistiu na primeira negativa",icon:"💪"},
+  {id:"c12",grupo:"Fechamento",nome:"Confirmou proximo passo",icon:"✅"},
+];
+
+function esc(s){if(!s)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function showPg(p){document.querySelectorAll('.pg').forEach(function(x){x.classList.remove('on');});document.getElementById('pg-'+p).classList.add('on');window.scrollTo(0,0);}
+function sTab(t){['r','c','s'].forEach(function(x){document.getElementById('tab-'+x).classList.toggle('on',x===t);document.getElementById('pane-'+x).style.display=x===t?'block':'none';});}
+
+async function animS(){
+  for(var i=0;i<4;i++){
+    await new Promise(function(r){setTimeout(r,i===0?0:1500);});
+    if(i>0){document.getElementById('d'+(i-1)).className='dot dot-dn';document.getElementById('s'+(i-1)).className='stxt stxt-dn';}
+    document.getElementById('d'+i).className='dot dot-act';
+    document.getElementById('s'+i).className='stxt stxt-act';
+  }
+}
+function finS(){[0,1,2,3].forEach(function(i){document.getElementById('d'+i).className='dot dot-dn';document.getElementById('s'+i).className='stxt stxt-dn';});}
+
+function nc(n){if(n==='N/A')return{cls:'na',bar:'fa'};var v=parseFloat(n);return v>=7?{cls:'ng',bar:'fg'}:v>=5?{cls:'na',bar:'fa'}:{cls:'nr',bar:'fr'};}
+function ac(v){return v>=7?'#4ade80':v>=5?'#fbbf24':'#f87171';}
+
+async function avaliar(){
+  var tx=document.getElementById('txtarea').value.trim();
+  if(tx.length<30){alert('Cole a transcricao completa.');return;}
+  var v=document.getElementById('iv').value||'Vendedor';
+  var d=document.getElementById('id').value||'—';
+  var tipo=document.getElementById('itipo').value==='frio'?'lead frio':'lead com interesse';
+  var res=document.getElementById('ires').value;
+  var resLabel={agendou:'Agendou',nao_agendou:'Nao agendou',callback:'Pediu retorno',nao_atendeu:'Nao atendeu'}[res]||res;
+
+  showPg('proc');
+  animS();
+
+  var ex=CRIT.map(function(c){return '"'+c.id+'":{"nota":"7","o_que_fez":"...","ponto_positivo":"...","orientacao":"..."}';}).join(',');
+  var prompt='Voce avalia ligacoes de vendedores de consorcio imobiliario. Contexto: '+tipo+', objetivo agendar visita.\n\n'+
+    'Avalie cada criterio: nota (0-10 ou N/A), o_que_fez (1 frase), ponto_positivo (1 frase ou ""), orientacao (1 frase pratica).\n\n'+
+    'CRITERIOS:\n'+CRIT.map(function(c){return c.id+' ['+c.grupo+'] '+c.nome;}).join('\n')+'\n\n'+
+    'Responda APENAS com JSON valido:\n'+
+    '{"criterios":{'+ex+'},"nota_geral":"7.2","classificacao":"Bom","diagnostico":"Por que agendou ou nao agendou (2-3 frases).","ponto_critico":"A falha principal.","elogio":"O melhor momento.","script_ideal":{"abertura":"...","interesse":"...","qualificacao":"...","convite":"...","agendamento":"...","objecao_preco":"...","objecao_tempo":"..."}}\n\n'+
+    'TRANSCRICAO:\n'+tx;
+
+  try{
+    var r=await fetch('https://lsp-api-1tqi.onrender.com/avaliar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:prompt}]})});
+    var data=await r.json();
+    if(!r.ok||data.error) throw new Error(typeof data.error==='string'?data.error:'Erro');
+    await new Promise(function(x){setTimeout(x,400);});finS();await new Promise(function(x){setTimeout(x,300);});
+    renderResult(data,v,d,resLabel);
+  } catch(e){showPg('form');alert('Erro: '+e.message);}
+}
+
+function renderResult(d,v,dt,res){
+  var ng=parseFloat(d.nota_geral||0);
+  document.getElementById('rhn').textContent=esc(v);
+  document.getElementById('rhs').textContent=esc(dt)+' — '+esc(res);
+  var cc=ng>=8?'sc-g':ng>=6?'sc-b':'sc-r';
+  document.getElementById('sbar').innerHTML='<span class="sc '+cc+'">'+(d.classificacao||'—')+' — '+ng.toFixed(1)+'/10</span>';
+
+  var r='';
+  r+='<div class="mrow">';
+  r+='<div class="mc"><div class="mv" style="color:'+ac(ng)+'">'+ng.toFixed(1)+'</div><div class="ml">Nota geral</div></div>';
+  r+='<div class="mc"><div class="mv" style="font-size:14px;color:'+ac(ng)+'">'+(d.classificacao||'—')+'</div><div class="ml">Classificacao</div></div>';
+  r+='<div class="mc"><div class="mv" style="font-size:13px;color:#94a3b8">'+esc(res)+'</div><div class="ml">Resultado</div></div>';
+  r+='</div>';
+  if(d.diagnostico) r+='<div class="card"><div class="card-lbl">Por que '+res.toLowerCase()+'?</div><div class="card-txt">'+esc(d.diagnostico)+'</div></div>';
+  if(d.elogio) r+='<div class="card card-g"><div class="card-lbl">Melhor momento</div><div class="card-txt">'+esc(d.elogio)+'</div></div>';
+  if(d.ponto_critico) r+='<div class="card card-r"><div class="card-lbl">Ponto critico</div><div class="card-txt">'+esc(d.ponto_critico)+'</div></div>';
+  document.getElementById('pane-r').innerHTML=r;
+
+  var h='',grupo='';
+  CRIT.forEach(function(cr){
+    var av=d.criterios&&d.criterios[cr.id]||{nota:'N/A',o_que_fez:'',ponto_positivo:'',orientacao:''};
+    var col=nc(av.nota);
+    var pct=av.nota==='N/A'?20:parseFloat(av.nota)*10;
+    var oC=av.nota==='N/A'?'do-a':parseFloat(av.nota)>=7?'do-g':parseFloat(av.nota)>=5?'do-a':'do-r';
+    if(cr.grupo!==grupo){h+='<div class="ph"><span class="phn">'+cr.grupo+'</span></div>';grupo=cr.grupo;}
+    h+='<div class="cc" onclick="this.querySelector(\'.cd\').classList.toggle(\'on\')">';
+    h+='<div class="ctop"><span class="ci">'+cr.icon+'</span><span class="cn">'+cr.nome+'</span><span class="cn2 '+col.cls+'">'+(av.nota==='N/A'?'N/A':parseFloat(av.nota).toFixed(1))+'</span></div>';
+    h+='<div class="bw"><div class="bf '+col.bar+'" style="width:'+pct+'%"></div></div>';
+    h+='<div class="cd">';
+    if(av.o_que_fez) h+='<div class="ds">O que aconteceu</div><div class="dt">'+esc(av.o_que_fez)+'</div>';
+    if(av.ponto_positivo) h+='<div class="ds">Ponto positivo</div><div class="dt">'+esc(av.ponto_positivo)+'</div>';
+    if(av.orientacao) h+='<div class="ds">Orientacao</div><div class="'+oC+'">'+esc(av.orientacao)+'</div>';
+    h+='</div></div>';
+  });
+  document.getElementById('pane-c').innerHTML=h;
+
+  var s=d.script_ideal||{};
+  var fases=[
+    {k:'abertura',l:'Abertura ideal'},
+    {k:'interesse',l:'Despertar interesse'},
+    {k:'qualificacao',l:'Qualificacao'},
+    {k:'convite',l:'Convite para a loja'},
+    {k:'agendamento',l:'Proposta de data'},
+    {k:'objecao_preco',l:'Objecao: nao tenho dinheiro'},
+    {k:'objecao_tempo',l:'Objecao: nao tenho tempo'},
+  ];
+  var hs='<div class="card" style="background:#0c1e35;border-color:#1d4ed8;margin-bottom:14px"><div class="card-lbl" style="color:#60a5fa">Script ideal baseado nesta ligacao</div><div class="card-txt" style="color:#94a3b8">Use estas frases como referencia para treinar o vendedor.</div></div>';
+  fases.forEach(function(f){
+    if(s[f.k]) hs+='<div class="card"><div class="card-lbl">'+f.l+'</div><div class="card-txt" style="font-style:italic;color:#bfdbfe">"'+esc(s[f.k])+'"</div></div>';
+  });
+  document.getElementById('pane-s').innerHTML=hs;
+
+  showPg('result');sTab('r');
+}
+</script>
+</body>
+</html>

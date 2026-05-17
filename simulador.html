@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimulAI — LSP Solucoes Financeiras</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0b0f17;color:#f0f9f4;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.topbar{width:100%;background:#080c14;border-bottom:1px solid #1e2d3d;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:10px}
+.lmark{display:flex;align-items:center;gap:8px}
+.lion{font-size:26px}
+.lname{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#f0f9f4}
+.lsub{font-size:10px;color:#c9a227;margin-top:1px;letter-spacing:.04em}
+.tright{display:flex;align-items:center;gap:8px}
+.bk-link{font-size:12px;color:#4a5568;text-decoration:none;padding:5px 9px;border:1px solid #2d3f52;border-radius:7px}
+.bk-link:hover{color:#94a3b8;background:#1a2535}
+.cfg-btn{width:30px;height:30px;border-radius:7px;background:#1a2535;border:1px solid #2d3f52;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px}
+.cfg-btn:hover{background:#2d3f52}
+.box{width:100%;max-width:540px;padding:20px 16px 60px}
+.pg{display:none}.pg.on{display:block}
+
+/* INPUTS */
+.lbl{font-size:11px;font-weight:500;color:#4a5568;margin-bottom:5px;text-transform:uppercase;letter-spacing:.05em}
+.gr2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.gr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.inp{width:100%;background:#1a2535;border:1px solid #2d3f52;border-radius:8px;padding:10px 13px;font-size:13px;color:#f0f9f4;font-family:'DM Sans',sans-serif;transition:border-color .15s}
+.inp:focus{outline:none;border-color:#c9a227}
+.inp::placeholder{color:#374151}
+select.inp{cursor:pointer}
+select.inp option{background:#111827}
+.div{height:1px;background:#1e2d3d;margin:16px 0}
+.slbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#4a5568;margin-bottom:12px;font-family:'Syne',sans-serif}
+
+/* TIPO TABS */
+.ttabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px}
+.ttabs2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.ttab{padding:10px 6px;border-radius:10px;font-size:12px;font-weight:600;text-align:center;cursor:pointer;border:1px solid #2d3f52;color:#4a5568;background:#111827;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:'Syne',sans-serif;transition:all .15s}
+.ttab .ico{font-size:20px}
+.ttab:hover,.ttab.on{border-color:#c9a227;color:#c9a227;background:#1a1407}
+
+/* BUTTONS */
+.btn{width:100%;background:#c9a227;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;color:#0b0f17;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:'Syne',sans-serif;transition:all .15s}
+.btn:hover{background:#b8911f}
+.btn-s{width:100%;background:transparent;border:1px solid #2d3f52;border-radius:10px;padding:11px;font-size:13px;color:#4a5568;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:10px}
+.btn-s:hover{background:#111827;color:#94a3b8}
+.btn-print{width:100%;background:#1a2535;border:1px solid #2d3f52;border-radius:10px;padding:11px;font-size:13px;font-weight:600;color:#94a3b8;cursor:pointer;font-family:'Syne',sans-serif;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-print:hover{background:#2d3f52;color:#f0f9f4}
+
+/* RESULTADO */
+.rtop{background:#080c14;border-bottom:1px solid #1e2d3d;padding:13px 20px;display:flex;align-items:center;gap:12px}
+.bkb{width:30px;height:30px;border-radius:8px;background:#1a2535;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;font-size:16px;flex-shrink:0}
+.rhn{font-size:14px;font-weight:700;color:#f0f9f4;font-family:'Syne',sans-serif}
+.rhs{font-size:11px;color:#4a5568;margin-top:2px}
+.rbody{padding:0 0 30px;background:#0b0f17}
+
+/* BANCO CARD */
+.banco-section{padding:0 16px;margin-bottom:4px}
+.banco-header{background:#111827;border:1px solid #1e2d3d;border-radius:12px;padding:14px 16px;margin-top:12px;display:flex;align-items:center;gap:12px}
+.banco-logo-box{width:52px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;letter-spacing:.02em;flex-shrink:0;font-family:'Syne',sans-serif}
+.banco-nome{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#f0f9f4;flex:1}
+.banco-taxa{font-size:12px;color:#c9a227;font-weight:500;margin-top:2px}
+
+/* TABELA DE VALORES */
+.valores-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1e2d3d;border:1px solid #1e2d3d;border-radius:10px;overflow:hidden;margin-top:10px}
+.vitem{background:#111827;padding:14px 16px}
+.vitem.destaque{background:#1a1407}
+.vitem.full{grid-column:1/-1}
+.vitem-lbl{font-size:10px;font-weight:600;color:#4a5568;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;font-family:'Syne',sans-serif}
+.vitem-val{font-size:18px;font-weight:700;color:#f0f9f4;font-family:'Syne',sans-serif}
+.vitem-val.gold{color:#c9a227}
+.vitem-val.red{color:#f87171}
+.vitem-val.green{color:#4ade80}
+.vitem-sub{font-size:11px;color:#4a5568;margin-top:3px}
+
+/* TABELA DE AMORTIZAÇÃO RESUMIDA */
+.amort-title{font-size:11px;font-weight:600;color:#4a5568;text-transform:uppercase;letter-spacing:.07em;padding:14px 16px 8px;font-family:'Syne',sans-serif}
+.amort-table{width:100%;border-collapse:collapse;font-size:12px}
+.amort-table th{background:#111827;color:#4a5568;font-weight:600;padding:8px 12px;text-align:left;font-family:'Syne',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid #1e2d3d}
+.amort-table td{padding:8px 12px;border-bottom:1px solid #1e2d3d;color:#94a3b8}
+.amort-table tr:last-child td{border-bottom:none}
+.amort-table tr:hover td{background:#111827}
+.amort-table td.dest{color:#f0f9f4;font-weight:500}
+.amort-wrap{background:#0d1117;border:1px solid #1e2d3d;border-radius:10px;overflow:hidden;margin:0 16px 4px}
+
+/* DIVISOR */
+.banco-div{height:1px;background:#1e2d3d;margin:16px}
+
+/* AVISO LEGAL */
+.aviso{margin:12px 16px 0;background:#1a1407;border:1px solid #2d1f00;border-radius:8px;padding:10px 12px;display:flex;gap:8px;align-items:flex-start}
+.aviso-txt{font-size:10px;color:#6b5010;line-height:1.55}
+.aviso-txt b{color:#8a6e1a}
+
+/* PRINT */
+@media print {
+  @page { margin: 15mm 12mm; size: A4; }
+  .topbar,.btn,.btn-s,.btn-print,.aviso,.bkb,.banco-toggle-bar{display:none!important}
+  body{background:#fff!important;color:#1a1a1a!important;font-family:'DM Sans',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rbody{padding:0!important;background:#fff!important}
+  .banco-section{padding:0!important;margin-bottom:0!important}
+  .banco-header{background:#fff!important;border:none!important;border-bottom:1px solid #e5e5e5!important;border-radius:0!important;padding:10px 0!important}
+  .banco-nome{color:#1a1a1a!important;font-size:13px!important}
+  .banco-taxa{color:#b8911f!important;font-size:11px!important}
+  .valores-grid{background:#f0f0f0!important;border:none!important;border-radius:6px!important;margin-top:6px!important}
+  .vitem{background:#fff!important;padding:10px 12px!important}
+  .vitem.destaque{background:#fffbeb!important}
+  .vitem-lbl{color:#888!important;font-size:9px!important}
+  .vitem-val{color:#1a1a1a!important;font-size:14px!important}
+  .vitem-val.gold{color:#b8911f!important}
+  .vitem-val.red{color:#c0392b!important}
+  .vitem-sub{color:#999!important;font-size:10px!important}
+  .amort-wrap{border:1px solid #e5e5e5!important;background:#fff!important;margin:6px 0!important;border-radius:6px!important}
+  .amort-table th{background:#f8f8f8!important;color:#666!important;border-color:#e5e5e5!important;font-size:9px!important;padding:6px 8px!important}
+  .amort-table td{color:#444!important;border-color:#f0f0f0!important;font-size:10px!important;padding:5px 8px!important}
+  .amort-table td.dest{color:#1a1a1a!important;font-weight:600!important}
+  .amort-title{color:#888!important;font-size:9px!important;padding:8px 0 4px!important}
+  .banco-logo-box{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .banco-div{background:#f0f0f0!important;height:1px!important;margin:8px 0!important}
+  .rtop{display:none!important}
+  .print-header{display:block!important}
+  .print-aviso{display:block!important}
+  .resumo-op{background:#f8f8f8!important;border:1px solid #e5e5e5!important;border-radius:6px!important;margin-bottom:8px!important}
+  .resumo-op .slbl{color:#888!important}
+}
+.print-header,.print-aviso{display:none}
+
+/* CONFIG */
+.cfg-top{background:#080c14;border-bottom:1px solid #1e2d3d;padding:13px 20px;display:flex;align-items:center;gap:12px}
+.cfg-title{font-size:15px;font-weight:700;color:#f0f9f4;font-family:'Syne',sans-serif;flex:1}
+.cfg-body{padding:16px}
+.sbanner{background:#1a1407;border:1px solid #c9a227;border-radius:10px;padding:10px 14px;font-size:13px;color:#c9a227;text-align:center;margin-bottom:14px;display:none}
+.sbanner.on{display:block}
+.banco-cfg{background:#111827;border:1px solid #1e2d3d;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.bcfg-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bcfg-logo{width:40px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;flex-shrink:0;font-family:'Syne',sans-serif}
+.bcfg-name{font-size:13px;font-weight:600;color:#f0f9f4;font-family:'Syne',sans-serif;flex:1}
+.bcfg-ativo{display:flex;align-items:center;gap:6px;font-size:11px;color:#4a5568}
+.bcfg-fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.bcfg-field{display:flex;flex-direction:column;gap:4px}
+.bcfg-lbl{font-size:10px;color:#4a5568;text-transform:uppercase;letter-spacing:.05em}
+.bcfg-inp{background:#1a2535;border:1px solid #2d3f52;border-radius:6px;padding:6px 9px;font-size:12px;color:#f0f9f4;font-family:'DM Sans',sans-serif;width:100%}
+.bcfg-inp:focus{outline:none;border-color:#c9a227}
+.toggle{width:36px;height:20px;border-radius:99px;background:#2d3f52;border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:#16a34a}
+.toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.toggle.on::after{left:19px}
+.last-update{font-size:11px;color:#4a5568;text-align:center;margin-bottom:14px}
+
+.banco-toggle-bar{background:#111827;border:1px solid #1e2d3d;border-radius:10px;padding:12px 16px;margin:12px 16px 0}
+.banco-toggle-title{font-size:10px;font-weight:600;color:#4a5568;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;font-family:'Syne',sans-serif}
+.banco-toggle-list{display:flex;flex-wrap:wrap;gap:8px}
+.banco-toggle-item{display:flex;align-items:center;gap:6px;cursor:pointer;padding:5px 10px;border-radius:6px;border:1px solid #2d3f52;background:#1a2535;transition:all .15s}
+.banco-toggle-item:hover{border-color:#c9a227}
+.banco-toggle-item.ativo{border-color:#c9a227;background:#1a1407}
+.banco-toggle-item input{display:none}
+.banco-toggle-logo{width:32px;height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;font-family:'Syne',sans-serif;flex-shrink:0}
+.banco-toggle-nome{font-size:11px;font-weight:500;color:#94a3b8;font-family:'Syne',sans-serif}
+.banco-toggle-item.ativo .banco-toggle-nome{color:#c9a227}
+.banco-toggle-check{font-size:12px;color:#4a5568}
+.banco-toggle-item.ativo .banco-toggle-check{color:#c9a227}
+.banco-toggle-actions{display:flex;gap:8px;margin-top:10px}
+.btog-btn{font-size:11px;color:#4a5568;background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;font-family:'DM Sans',sans-serif}
+.btog-btn:hover{color:#94a3b8}
+@media print{.banco-toggle-bar{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo">
+    <div class="lmark">
+      <span class="lion">🦁</span>
+      <div>
+        <div class="lname">LSP</div>
+        <div class="lsub">Solucoes Financeiras</div>
+      </div>
+    </div>
+  </div>
+  <div class="tright">
+    <a class="bk-link" href="index.html">← Painel</a>
+    <div class="cfg-btn" onclick="showPg('cfg')" title="Configurar bancos e taxas">⚙️</div>
+  </div>
+</div>
+
+<div class="box">
+
+<!-- FORM -->
+<div id="pg-form" class="pg on">
+  <div style="margin-top:4px">
+    <div class="slbl">Dados do cliente</div>
+    <div class="gr2">
+      <div><div class="lbl">Nome completo</div><input class="inp" id="nome" placeholder="Joao da Silva"></div>
+      <div><div class="lbl">CPF</div><input class="inp" id="cpf" placeholder="000.000.000-00" oninput="fCPF(this)"></div>
+    </div>
+    <div class="gr2">
+      <div><div class="lbl">Data de nascimento</div><input class="inp" id="nasc" placeholder="dd/mm/aaaa" oninput="fData(this)"></div>
+      <div><div class="lbl">Renda familiar</div><input class="inp" id="renda" placeholder="R$ 0.000" oninput="fMoeda(this)"></div>
+    </div>
+
+    <div class="div"></div>
+    <div class="slbl">Tipo de credito</div>
+    <div class="ttabs">
+      <div class="ttab on" id="t-imovel" onclick="setTipo('imovel')"><span class="ico">🏠</span>Imovel</div>
+      <div class="ttab" id="t-carro" onclick="setTipo('carro')"><span class="ico">🚗</span>Carro</div>
+      <div class="ttab" id="t-caminhao" onclick="setTipo('caminhao')"><span class="ico">🚛</span>Caminhao</div>
+    </div>
+    <div class="ttabs2">
+      <div class="ttab" id="t-agro" onclick="setTipo('agro')"><span class="ico">🚜</span>Agro</div>
+      <div class="ttab" id="t-maquina" onclick="setTipo('maquina')"><span class="ico">⚙️</span>Maquinario</div>
+    </div>
+
+    <div class="div"></div>
+    <div class="slbl">Dados da simulacao</div>
+    <div class="gr3">
+      <div><div class="lbl" id="lbl-valor">Valor do bem</div><input class="inp" id="valor" placeholder="R$ 0.000" oninput="fMoeda(this)"></div>
+      <div><div class="lbl">Entrada</div><input class="inp" id="entrada" placeholder="R$ 0.000" oninput="fMoeda(this)"></div>
+      <div><div class="lbl">Prazo</div>
+        <select class="inp" id="prazo"></select>
+      </div>
+    </div>
+    <button class="btn" onclick="simular()">🦁 Simular financiamento</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div id="pg-result" class="pg">
+  <div class="rtop">
+    <button class="bkb" onclick="showPg('form')">←</button>
+    <div>
+      <div class="rhn" id="rhn">—</div>
+      <div class="rhs" id="rhs">—</div>
+    </div>
+  </div>
+  <div class="rbody" id="rbody"></div>
+</div>
+
+<!-- CONFIG -->
+<div id="pg-cfg" class="pg">
+  <div class="cfg-top">
+    <button class="bkb" onclick="showPg('form')">←</button>
+    <div class="cfg-title">Bancos e Taxas</div>
+  </div>
+  <div class="cfg-body">
+    <div class="sbanner" id="sbanner">Taxas salvas!</div>
+    <div class="last-update" id="last-update">Ultima atualizacao: nunca</div>
+    <div class="slbl">Configure os bancos ativos e as taxas de juros</div>
+    <div id="bancos-cfg"></div>
+    <button class="btn" onclick="salvarTaxas()" style="margin-top:8px">Salvar taxas</button>
+    <button class="btn-s" onclick="resetTaxas()">Restaurar taxas padrao</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+var tipoAtual = 'imovel';
+var bancosVisiveis = {};
+
+// BANCOS COM CORES OFICIAIS
+var BANCOS_DEF = [
+  {id:'caixa',  nome:'Caixa Economica Federal', sigla:'CEF',  cor:'#FFFFFF', bg:'#005BA1', tipos:['imovel'],                          taxa:10.99, sistema:'SAC',   entrada_min:20, ativo:true},
+  {id:'bb',     nome:'Banco do Brasil',          sigla:'BB',   cor:'#000000', bg:'#FFCC00', tipos:['imovel','agro','maquina'],          taxa:10.89, sistema:'SAC',   entrada_min:20, ativo:true},
+  {id:'itau',   nome:'Itau Unibanco',            sigla:'ITAU', cor:'#FFFFFF', bg:'#EC7000', tipos:['imovel','carro','caminhao'],       taxa:11.49, sistema:'Price', entrada_min:20, ativo:true},
+  {id:'bradesco',nome:'Bradesco',                sigla:'BRAD', cor:'#FFFFFF', bg:'#CC092F', tipos:['imovel','carro','caminhao'],       taxa:11.29, sistema:'Price', entrada_min:20, ativo:true},
+  {id:'santander',nome:'Santander',              sigla:'SANT', cor:'#FFFFFF', bg:'#EC0000', tipos:['imovel','carro','caminhao'],       taxa:11.99, sistema:'Price', entrada_min:20, ativo:true},
+  {id:'inter',  nome:'Banco Inter',              sigla:'INTR', cor:'#FFFFFF', bg:'#FF6B00', tipos:['imovel','carro'],                  taxa:10.49, sistema:'SAC',   entrada_min:20, ativo:true},
+  {id:'bv',     nome:'BV Banco',                 sigla:'BV',   cor:'#FFFFFF', bg:'#009A44', tipos:['carro','caminhao','agro','maquina'],taxa:1.49,  sistema:'Price', entrada_min:20, ativo:true, taxa_mensal:true},
+  {id:'sicredi',nome:'Sicredi',                  sigla:'SICR', cor:'#FFFFFF', bg:'#00833E', tipos:['agro','maquina','imovel'],          taxa:10.50, sistema:'SAC',   entrada_min:20, ativo:false},
+  {id:'sicoob', nome:'Sicoob',                   sigla:'SCOB', cor:'#FFFFFF', bg:'#007DC3', tipos:['agro','maquina','imovel'],          taxa:10.30, sistema:'SAC',   entrada_min:20, ativo:false},
+];
+
+var BANCOS = JSON.parse(localStorage.getItem('sim_bancos') || 'null') || JSON.parse(JSON.stringify(BANCOS_DEF));
+
+// PRAZOS
+var PRAZOS = {
+  imovel:   [60,84,120,180,240,300,360,420],
+  carro:    [24,36,48,60,84],
+  caminhao: [36,48,60,84,120],
+  agro:     [36,48,60,84,120],
+  maquina:  [24,36,48,60,84,120]
+};
+var PRAZO_NOMES = {24:'24 meses (2 anos)',36:'36 meses (3 anos)',48:'48 meses (4 anos)',60:'60 meses (5 anos)',84:'84 meses (7 anos)',120:'120 meses (10 anos)',180:'180 meses (15 anos)',240:'240 meses (20 anos)',300:'300 meses (25 anos)',360:'360 meses (30 anos)',420:'420 meses (35 anos)'};
+
+// FORMATADORES
+function fCPF(el){var v=el.value.replace(/\D/g,'').slice(0,11);if(v.length>9)v=v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4');else if(v.length>6)v=v.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');else if(v.length>3)v=v.replace(/(\d{3})(\d{1,3})/,'$1.$2');el.value=v;}
+function fData(el){var v=el.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.replace(/(\d{2})(\d{2})(\d{1,4})/,'$1/$2/$3');else if(v.length>2)v=v.replace(/(\d{2})(\d{1,2})/,'$1/$2');el.value=v;}
+function fMoeda(el){var v=el.value.replace(/\D/g,'');if(!v){el.value='';return;}v=(parseInt(v)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});el.value=v;}
+function parseMoeda(s){if(!s)return 0;return parseFloat(s.replace(/[^\d,]/g,'').replace(',','.'))||0;}
+function fmtBRL(n){return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function fmtPct(n){return n.toFixed(4).replace('.',',')+'%';}
+function esc(s){if(!s)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function showPg(p){document.querySelectorAll('.pg').forEach(function(x){x.classList.remove('on');});document.getElementById('pg-'+p).classList.add('on');window.scrollTo(0,0);if(p==='cfg')renderCfg();}
+
+function setTipo(t){
+  tipoAtual=t;
+  ['imovel','carro','caminhao','agro','maquina'].forEach(function(x){var el=document.getElementById('t-'+x);if(el)el.classList.toggle('on',x===t);});
+  var labels={imovel:'Valor do imovel',carro:'Valor do veiculo',caminhao:'Valor do caminhao',agro:'Valor do equipamento agro',maquina:'Valor do maquinario'};
+  document.getElementById('lbl-valor').textContent=labels[t]||'Valor do bem';
+  var sel=document.getElementById('prazo');
+  sel.innerHTML='';
+  (PRAZOS[t]||PRAZOS.imovel).forEach(function(p){
+    var o=document.createElement('option');
+    o.value=p;o.textContent=PRAZO_NOMES[p]||p+' meses';
+    if(p===(t==='imovel'?240:60))o.selected=true;
+    sel.appendChild(o);
+  });
+}
+
+// Inicializar prazos
+setTipo('imovel');
+
+// CALCULO SAC
+function calcSAC(principal, taxaMensal, n) {
+  var amort = principal / n;
+  var rows = [];
+  var saldo = principal;
+  var totalJuros = 0;
+  var totalPago = 0;
+  for(var i=1; i<=n; i++){
+    var juros = saldo * taxaMensal;
+    var parcela = amort + juros;
+    totalJuros += juros;
+    totalPago += parcela;
+    rows.push({mes:i, parcela:parcela, amort:amort, juros:juros, saldo:saldo-amort});
+    saldo -= amort;
+  }
+  return {rows:rows, parcela1:rows[0].parcela, parcelaUlt:rows[n-1].parcela, totalJuros:totalJuros, totalPago:totalPago};
+}
+
+// CALCULO PRICE
+function calcPrice(principal, taxaMensal, n) {
+  var parcela = principal * (taxaMensal * Math.pow(1+taxaMensal, n)) / (Math.pow(1+taxaMensal, n) - 1);
+  var rows = [];
+  var saldo = principal;
+  var totalJuros = 0;
+  for(var i=1; i<=n; i++){
+    var juros = saldo * taxaMensal;
+    var amort = parcela - juros;
+    totalJuros += juros;
+    rows.push({mes:i, parcela:parcela, amort:amort, juros:juros, saldo:saldo-amort});
+    saldo -= amort;
+  }
+  return {rows:rows, parcela1:parcela, parcelaUlt:parcela, totalJuros:totalJuros, totalPago:parcela*n};
+}
+
+function simular(){
+  var nome = document.getElementById('nome').value.trim();
+  var valorBem = parseMoeda(document.getElementById('valor').value);
+  var entrada = parseMoeda(document.getElementById('entrada').value);
+  if(!nome){alert('Informe o nome do cliente.');return;}
+  if(!valorBem){alert('Informe o valor do bem.');return;}
+
+  var prazo = parseInt(document.getElementById('prazo').value);
+  var principal = valorBem - entrada;
+  if(principal <= 0){alert('A entrada nao pode ser maior que o valor do bem.');return;}
+
+  var cpf = document.getElementById('cpf').value;
+  var nasc = document.getElementById('nasc').value;
+  var renda = document.getElementById('renda').value;
+  var tipoNomes = {imovel:'Imovel Residencial',carro:'Veiculo',caminhao:'Veiculo Pesado',agro:'Equipamento Agricola',maquina:'Maquinario'};
+  var tipo = tipoNomes[tipoAtual]||tipoAtual;
+
+  // Data da simulacao
+  var agora = new Date();
+  var dataStr = agora.toLocaleDateString('pt-BR')+' as '+agora.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+
+  // Filtrar bancos ativos para este tipo
+  var bancosValidos = BANCOS.filter(function(b){return b.ativo && b.tipos.indexOf(tipoAtual)>=0;});
+  if(!bancosValidos.length){alert('Nenhum banco ativo para este tipo. Configure as taxas primeiro.');return;}
+
+  // Montar HTML
+  document.getElementById('rhn').textContent = esc(nome);
+  document.getElementById('rhs').textContent = esc(tipo)+' — '+prazo+' meses — '+dataStr;
+
+  var entradaPct = valorBem > 0 ? (entrada/valorBem*100).toFixed(1) : '0';
+
+  var h = '';
+
+  // PRINT HEADER
+  h += '<div class="print-header">';
+  // Linha superior dourada
+  h += '<div style="height:4px;background:linear-gradient(90deg,#c9a227,#f0d060,#c9a227);margin-bottom:20px"></div>';
+  // Header principal
+  h += '<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:0 4px;margin-bottom:16px">';
+  // Logo texto LSP
+  h += '<div>';
+  h += '<div style="font-family:Syne,sans-serif;font-size:26px;font-weight:700;color:#1a1a1a;letter-spacing:-0.02em;line-height:1">LSP</div>';
+  h += '<div style="font-size:10px;font-weight:500;color:#b8911f;letter-spacing:0.15em;text-transform:uppercase;margin-top:2px">Solucoes Financeiras</div>';
+  h += '</div>';
+  // Titulo do documento
+  h += '<div style="text-align:right">';
+  h += '<div style="font-family:Syne,sans-serif;font-size:14px;font-weight:600;color:#1a1a1a">Simulacao de Financiamento</div>';
+  h += '<div style="font-size:10px;color:#999;margin-top:2px">'+esc(dataStr)+'</div>';
+  h += '</div>';
+  h += '</div>';
+  // Linha divisória elegante
+  h += '<div style="height:1px;background:#e5e5e5;margin-bottom:14px;position:relative">';
+  h += '<div style="position:absolute;top:-1px;left:0;width:60px;height:2px;background:#c9a227"></div>';
+  h += '</div>';
+  // Dados do cliente em linha
+  h += '<div style="background:#f8f8f8;border-radius:6px;padding:10px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:16px">';
+  h += '<div><div style="font-size:9px;color:#999;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">Cliente</div><div style="font-size:12px;font-weight:600;color:#1a1a1a">'+esc(nome)+'</div></div>';
+  if(cpf) h += '<div><div style="font-size:9px;color:#999;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">CPF</div><div style="font-size:12px;font-weight:600;color:#1a1a1a">'+esc(cpf)+'</div></div>';
+  if(nasc) h += '<div><div style="font-size:9px;color:#999;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">Nascimento</div><div style="font-size:12px;font-weight:600;color:#1a1a1a">'+esc(nasc)+'</div></div>';
+  if(renda) h += '<div><div style="font-size:9px;color:#999;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">Renda Familiar</div><div style="font-size:12px;font-weight:600;color:#1a1a1a">'+esc(renda)+'</div></div>';
+  h += '<div><div style="font-size:9px;color:#999;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">Tipo</div><div style="font-size:12px;font-weight:600;color:#1a1a1a">'+esc(tipo)+'</div></div>';
+  h += '<div><div style="font-size:9px;color:#999;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px">Prazo</div><div style="font-size:12px;font-weight:600;color:#1a1a1a">'+prazo+' meses</div></div>';
+  h += '</div>';
+  h += '</div>';
+
+  // PRINT AVISO
+  h += '<div class="print-aviso" style="border-left:3px solid #c9a227;padding:6px 10px;margin-bottom:14px;background:#fffdf0">';
+  h += '<span style="font-size:8.5px;color:#78350f;line-height:1.6"><b style=\'color:#b8911f\'>DOCUMENTO INFORMATIVO — SEM VALIDADE JURIDICA.</b> Esta simulacao e de carater meramente ilustrativo e nao constitui proposta, contrato ou compromisso de credito. Valores estimados com base nas taxas cadastradas. Condicoes definitivas sujeitas a analise e aprovacao da instituicao financeira. LSP Solucoes Financeiras — '+esc(dataStr)+'.</span>';
+  h += '</div>';
+
+  // RESUMO DA OPERACAO (aparece na tela)
+  h += '<div class="banco-section resumo-op">';
+  h += '<div style="background:#1a1407;border:1px solid #2d1f00;border-radius:10px;padding:14px 16px;margin-top:12px">';
+  h += '<div class="slbl" style="margin-bottom:10px">Resumo da operacao</div>';
+  h += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">';
+  h += '<div><div class="bcfg-lbl">Valor do bem</div><div style="font-size:14px;font-weight:700;color:#c9a227;font-family:Syne,sans-serif">'+fmtBRL(valorBem)+'</div></div>';
+  h += '<div><div class="bcfg-lbl">Entrada ('+entradaPct+'%)</div><div style="font-size:14px;font-weight:700;color:#f0f9f4;font-family:Syne,sans-serif">'+fmtBRL(entrada)+'</div></div>';
+  h += '<div><div class="bcfg-lbl">Valor financiado</div><div style="font-size:14px;font-weight:700;color:#f0f9f4;font-family:Syne,sans-serif">'+fmtBRL(principal)+'</div></div>';
+  h += '</div></div></div>';
+
+  // BARRA DE SELEÇÃO DE BANCOS
+  bancosVisiveis = {};
+  bancosValidos.forEach(function(b){ bancosVisiveis[b.id] = true; });
+
+  h += '<div class="banco-toggle-bar">';
+  h += '<div class="banco-toggle-title">Selecione os bancos para visualizar / imprimir</div>';
+  h += '<div class="banco-toggle-list" id="toggle-list">';
+  bancosValidos.forEach(function(b){
+    var togId = b.id;
+    h += '<div class="banco-toggle-item ativo" id="tog-item-'+togId+'" onclick="toggleBancoVis(\'' + togId + '\')">';
+    h += '<div class="banco-toggle-logo" style="background:'+b.bg+';color:'+b.cor+'">'+b.sigla+'</div>';
+    h += '<span class="banco-toggle-nome">'+esc(b.nome.split(' ')[0])+'</span>';
+    h += '<span class="banco-toggle-check" id="tog-check-'+b.id+'">✓</span>';
+    h += '</div>';
+  });
+  h += '</div>';
+  h += '<div class="banco-toggle-actions">';
+  h += '<button class="btog-btn" onclick="toggleTodos(true)">Selecionar todos</button>';
+  h += '<button class="btog-btn" onclick="toggleTodos(false)">Desmarcar todos</button>';
+  h += '</div></div>';
+
+  // CADA BANCO
+  bancosValidos.forEach(function(banco){
+    var taxaAnual = banco.taxa;
+    var taxaMensal = banco.taxa_mensal ? taxaAnual/100 : Math.pow(1 + taxaAnual/100, 1/12) - 1;
+    var resultado = banco.sistema === 'SAC' ? calcSAC(principal, taxaMensal, prazo) : calcPrice(principal, taxaMensal, prazo);
+
+    var entradaNecessaria = valorBem * (banco.entrada_min/100);
+    var semEntrada = entrada < entradaNecessaria;
+
+    h += '<div class="banco-section" id="bs-'+banco.id+'">';
+    h += '<div class="banco-header">';
+    h += '<div class="banco-logo-box" style="background:'+banco.bg+';color:'+banco.cor+'">'+banco.sigla+'</div>';
+    h += '<div style="flex:1"><div class="banco-nome">'+esc(banco.nome)+'</div>';
+    h += '<div class="banco-taxa">'+taxaAnual.toFixed(2).replace('.',',')+'% a.a.'+(banco.taxa_mensal?' ('+taxaAnual.toFixed(2).replace('.',',')+'% a.m.)':'')+'&nbsp;·&nbsp;Tabela '+esc(banco.sistema)+'</div></div>';
+    if(semEntrada) h += '<div style="font-size:10px;color:#f87171;font-weight:600;text-align:right">Entrada<br>insuficiente</div>';
+    h += '</div>';
+
+    if(semEntrada){
+      h += '<div style="background:#1a0c0c;border-radius:0 0 10px 10px;padding:12px 16px;margin-top:-2px;border:1px solid #7f1d1d;border-top:none">';
+      h += '<div style="font-size:12px;color:#f87171">Entrada minima exigida: '+fmtBRL(entradaNecessaria)+' ('+banco.entrada_min+'% do valor). Cliente possui: '+fmtBRL(entrada)+'.</div>';
+      h += '</div>';
+    } else {
+      // GRID DE VALORES
+      h += '<div class="valores-grid">';
+
+      // Parcela principal destaque
+      if(banco.sistema === 'SAC'){
+        h += '<div class="vitem destaque full"><div class="vitem-lbl">Parcela inicial</div><div class="vitem-val gold">'+fmtBRL(resultado.parcela1)+'</div><div class="vitem-sub">Decresce ate '+fmtBRL(resultado.parcelaUlt)+' na ultima parcela</div></div>';
+      } else {
+        h += '<div class="vitem destaque full"><div class="vitem-lbl">Parcela mensal (fixa)</div><div class="vitem-val gold">'+fmtBRL(resultado.parcela1)+'</div><div class="vitem-sub">Valor fixo durante todo o prazo</div></div>';
+      }
+
+      h += '<div class="vitem"><div class="vitem-lbl">Valor financiado</div><div class="vitem-val">'+fmtBRL(principal)+'</div></div>';
+      h += '<div class="vitem"><div class="vitem-lbl">Prazo</div><div class="vitem-val">'+prazo+' meses</div><div class="vitem-sub">'+Math.round(prazo/12)+' anos</div></div>';
+
+      h += '<div class="vitem"><div class="vitem-lbl">Taxa de juros</div><div class="vitem-val red">'+taxaAnual.toFixed(2).replace('.',',')+'% a.a.</div><div class="vitem-sub">'+( taxaMensal*100).toFixed(4).replace('.',',')+'% a.m.</div></div>';
+      h += '<div class="vitem"><div class="vitem-lbl">Total de juros</div><div class="vitem-val red">'+fmtBRL(resultado.totalJuros)+'</div></div>';
+
+      h += '<div class="vitem"><div class="vitem-lbl">Total pago</div><div class="vitem-val">'+fmtBRL(resultado.totalPago)+'</div><div class="vitem-sub">Financiado + juros</div></div>';
+      h += '<div class="vitem"><div class="vitem-lbl">Custo total (com entrada)</div><div class="vitem-val">'+fmtBRL(resultado.totalPago + entrada)+'</div><div class="vitem-sub">Parcelas + entrada paga</div></div>';
+
+      h += '</div>';
+
+      // TABELA DE AMORTIZAÇÃO RESUMIDA (marcos)
+      var rows = resultado.rows;
+      var marcos = [1, 12, 24, 60];
+      if(prazo > 60) marcos.push(120);
+      if(prazo > 120) marcos.push(180);
+      if(prazo > 180) marcos.push(240);
+      if(prazo > 240) marcos.push(300);
+      if(prazo > 300) marcos.push(360);
+      marcos.push(prazo);
+      // Remover duplicatas e ordenar
+      marcos = marcos.filter(function(m,i,a){return a.indexOf(m)===i && m<=prazo;}).sort(function(a,b){return a-b;});
+
+      h += '<div class="amort-title">Evolucao do financiamento</div>';
+      h += '<div class="amort-wrap"><table class="amort-table">';
+      h += '<tr><th>Mes</th><th>Parcela</th><th>Amortizacao</th><th>Juros</th><th>Saldo devedor</th></tr>';
+      marcos.forEach(function(m){
+        var r = rows[m-1];
+        if(!r) return;
+        h += '<tr>';
+        h += '<td class="dest">'+m+'</td>';
+        h += '<td class="dest">'+fmtBRL(r.parcela)+'</td>';
+        h += '<td>'+fmtBRL(r.amort)+'</td>';
+        h += '<td>'+fmtBRL(r.juros)+'</td>';
+        h += '<td>'+fmtBRL(Math.max(0,r.saldo))+'</td>';
+        h += '</tr>';
+      });
+      h += '</table></div>';
+    }
+
+    h += '<div class="banco-div"></div>';
+    h += '</div>';
+  });
+
+  // AVISO LEGAL (tela)
+  h += '<div class="aviso" style="margin-bottom:16px"><span style="font-size:14px">⚠️</span><div class="aviso-txt"><b>SIMULACAO ESTIMADA — SEM VALIDADE JURIDICA.</b> Carater meramente informativo. Nao constitui proposta ou compromisso de credito. Valores sujeitos a analise e aprovacao da instituicao financeira. Taxas vigentes em '+esc(dataStr)+'.</div></div>';
+
+  h += '<div style="padding:0 16px">';
+  h += '<button class="btn-s" onclick="showPg(\'form\')">← Nova simulacao</button>';
+  h += '<button class="btn-print" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>';
+  h += '</div>';
+
+  document.getElementById('rbody').innerHTML = h;
+  showPg('result');
+}
+
+// TOGGLE BANCOS NA VISUALIZAÇÃO
+function toggleBancoVis(id){
+  bancosVisiveis[id] = !bancosVisiveis[id];
+  var item = document.getElementById('tog-item-'+id);
+  var check = document.getElementById('tog-check-'+id);
+  var section = document.getElementById('bs-'+id);
+  if(bancosVisiveis[id]){
+    item.classList.add('ativo');
+    check.textContent = '✓';
+    if(section) section.style.display = 'block';
+  } else {
+    item.classList.remove('ativo');
+    check.textContent = '○';
+    if(section) section.style.display = 'none';
+  }
+}
+
+function toggleTodos(estado){
+  Object.keys(bancosVisiveis).forEach(function(id){
+    bancosVisiveis[id] = estado;
+    var item = document.getElementById('tog-item-'+id);
+    var check = document.getElementById('tog-check-'+id);
+    var section = document.getElementById('bs-'+id);
+    if(estado){
+      if(item) item.classList.add('ativo');
+      if(check) check.textContent = '✓';
+      if(section) section.style.display = 'block';
+    } else {
+      if(item) item.classList.remove('ativo');
+      if(check) check.textContent = '○';
+      if(section) section.style.display = 'none';
+    }
+  });
+}
+
+// CONFIG
+function renderCfg(){
+  var upd = localStorage.getItem('sim_update');
+  document.getElementById('last-update').textContent = 'Ultima atualizacao: '+(upd||'nunca');
+  var h = '';
+  BANCOS.forEach(function(b){
+    h += '<div class="banco-cfg">';
+    h += '<div class="bcfg-top">';
+    h += '<div class="bcfg-logo" style="background:'+b.bg+';color:'+b.cor+'">'+b.sigla+'</div>';
+    h += '<span class="bcfg-name">'+b.nome+'</span>';
+    h += '<div class="bcfg-ativo"><button class="toggle'+(b.ativo?' on':'')+'" id="tog-'+b.id+'" onclick="togBanco(\''+b.id+'\')"></button><span>'+(b.ativo?'Ativo':'Inativo')+'</span></div>';
+    h += '</div>';
+    h += '<div class="bcfg-fields">';
+    h += '<div class="bcfg-field"><div class="bcfg-lbl">Taxa '+(b.taxa_mensal?'mensal':'anual')+' (%)</div><input class="bcfg-inp" id="taxa-'+b.id+'" value="'+b.taxa+'" type="number" step="0.01" min="0" max="99"></div>';
+    h += '<div class="bcfg-field"><div class="bcfg-lbl">Entrada min (%)</div><input class="bcfg-inp" id="ent-'+b.id+'" value="'+b.entrada_min+'" type="number" step="1" min="0" max="100"></div>';
+    h += '<div class="bcfg-field"><div class="bcfg-lbl">Sistema</div><select class="bcfg-inp" id="sis-'+b.id+'"><option value="SAC"'+(b.sistema==='SAC'?' selected':'')+'>SAC</option><option value="Price"'+(b.sistema==='Price'?' selected':'')+'>Price</option></select></div>';
+    h += '</div></div>';
+  });
+  document.getElementById('bancos-cfg').innerHTML = h;
+}
+
+function togBanco(id){var b=BANCOS.find(function(x){return x.id===id;});if(b){b.ativo=!b.ativo;renderCfg();}}
+
+function salvarTaxas(){
+  BANCOS.forEach(function(b){
+    var t=document.getElementById('taxa-'+b.id);
+    var e=document.getElementById('ent-'+b.id);
+    var s=document.getElementById('sis-'+b.id);
+    if(t) b.taxa=parseFloat(t.value)||b.taxa;
+    if(e) b.entrada_min=parseInt(e.value)||b.entrada_min;
+    if(s) b.sistema=s.value;
+  });
+  var now=new Date().toLocaleDateString('pt-BR')+' as '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  localStorage.setItem('sim_bancos',JSON.stringify(BANCOS));
+  localStorage.setItem('sim_update',now);
+  var sb=document.getElementById('sbanner');
+  sb.classList.add('on');
+  setTimeout(function(){sb.classList.remove('on');},2500);
+  renderCfg();
+}
+
+function resetTaxas(){
+  if(!confirm('Restaurar taxas padrao?'))return;
+  BANCOS=JSON.parse(JSON.stringify(BANCOS_DEF));
+  localStorage.removeItem('sim_bancos');
+  localStorage.removeItem('sim_update');
+  renderCfg();
+}
+</script>
+</body>
+</html>

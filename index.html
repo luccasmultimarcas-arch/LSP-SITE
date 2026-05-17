@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LSP Solucoes Financeiras</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#0b0f17;color:#f0f9f4;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+.topbar{width:100%;background:#080c14;border-bottom:1px solid #1e2d3d;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px}
+.lion{font-size:30px}
+.ltext{display:flex;flex-direction:column}
+.lname{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#f0f9f4;letter-spacing:.02em}
+.lsub{font-size:11px;color:#c9a227;margin-top:1px;letter-spacing:.05em}
+.box{width:100%;max-width:480px;padding:40px 16px 60px}
+.welcome{text-align:center;margin-bottom:40px}
+.wlion{font-size:52px;margin-bottom:12px}
+.wtitle{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#f0f9f4;margin-bottom:6px}
+.wsub{font-size:14px;color:#4a5568;line-height:1.6}
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:#111827;border:1px solid #1e2d3d;border-radius:14px;padding:20px;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:16px;transition:all .2s}
+.card-icon{font-size:36px;flex-shrink:0;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.card-body{flex:1}
+.card-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#f0f9f4;margin-bottom:4px}
+.card-desc{font-size:12px;color:#4a5568;line-height:1.5}
+.card-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:99px;margin-top:5px;display:inline-block;font-family:'Syne',sans-serif}
+.arrow{font-size:18px;color:#2d3f52}
+.c1{background:#0c1e35}.c1 .card-icon{background:#0c1e35}.c1:hover{border-color:#16a34a;background:#0d2010}
+.c2{background:#0c1e35}.c2:hover{border-color:#c9a227;background:#1a1407}
+
+.b1{background:#0d2010;color:#4ade80;border:1px solid #16a34a}
+.b2{background:#1a1407;color:#c9a227;border:1px solid #c9a227}
+.b3{background:#1e1040;color:#a78bfa;border:1px solid #7c3aed}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="logo">
+    <span class="lion">🦁</span>
+    <div class="ltext">
+      <span class="lname">LSP</span>
+      <span class="lsub">Solucoes Financeiras</span>
+    </div>
+  </div>
+</div>
+<div class="box">
+  <div class="welcome">
+    <div class="wlion">🦁</div>
+    <div class="wtitle">Painel LSP</div>
+    <div class="wsub">Selecione o modulo</div>
+  </div>
+  <div class="cards">
+    <a class="card c1" href="avaliador.html">
+      <div class="card-icon" style="background:#0d2010;font-size:28px">🎙</div>
+      <div class="card-body">
+        <div class="card-title">Avaliador de Negociacoes</div>
+        <div class="card-desc">Analisa negociacoes com IA e gera feedback, pontos positivos, proximos passos e alertas</div>
+        <span class="card-badge b1">SalaIA</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+    <a class="card c2" href="simulador.html">
+      <div class="card-icon" style="background:#1a1407;font-size:28px">💰</div>
+      <div class="card-body">
+        <div class="card-title">Simulador de Credito</div>
+        <div class="card-desc">Compara financiamento vs consorcio com as taxas que voce configura — imovel, carro, caminhao, agro e maquinario</div>
+        <span class="card-badge b2">SimulAI</span>
+      </div>
+      <span class="arrow">›</span>
+    </a>
+    
+  </div>
+</div>
+</body>
+</html>
